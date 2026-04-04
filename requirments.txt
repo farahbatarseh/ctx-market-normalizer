@@ -1,0 +1,7 @@
+fastmcp
+ccxt
+pydantic
+uvicorn
+python-dotenv
+httpx
+starlette
