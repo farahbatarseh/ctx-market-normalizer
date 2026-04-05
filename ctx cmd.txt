@@ -1,7 +1,6 @@
+cd C:\Users\user\Desktop\programming\ctx_market_normalizer
 
 
 python -m venv .venv
 .venv\Scripts\activate
 
-python -m pip install --upgrade pip
-pip install fastmcp ctxprotocol ccxt pydantic uvicorn python-dotenv httpx
