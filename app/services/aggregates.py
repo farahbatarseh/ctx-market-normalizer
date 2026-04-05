@@ -3,15 +3,22 @@ from app.schemas.aggregate import (
     MultiExchangePricesResponse,
 )
 from app.services.market_data import fetch_price
-from app.services.registry import SERVICE_NAME, SUPPORTED_EXCHANGES
+from app.services.registry import (
+    RECOMMENDED_LIVE_EXCHANGES,
+    SERVICE_NAME,
+    SUPPORTED_EXCHANGES,
+)
 
 
 def _parse_exchange_list(exchanges: str | None) -> list[str]:
     if exchanges is None:
-        return list(SUPPORTED_EXCHANGES)
+        return list(RECOMMENDED_LIVE_EXCHANGES)
 
     raw = exchanges.strip().lower()
-    if raw in ("", "all", "*"):
+    if raw in ("", "recommended", "default", "live"):
+        return list(RECOMMENDED_LIVE_EXCHANGES)
+
+    if raw in ("all", "*"):
         return list(SUPPORTED_EXCHANGES)
 
     parsed = []

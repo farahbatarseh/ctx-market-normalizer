@@ -1,11 +1,22 @@
 SERVICE_NAME = "ctx-market-normalizer"
-SERVICE_VERSION = "0.1.2"
+SERVICE_VERSION = "0.1.3"
 
 SUPPORTED_EXCHANGES = [
     "binance",
     "coinbase",
     "kraken",
     "okx",
+    "bybit",
+]
+
+RECOMMENDED_LIVE_EXCHANGES = [
+    "kraken",
+    "coinbase",
+    "okx",
+]
+
+OPTIONAL_EXCHANGES = [
+    "binance",
     "bybit",
 ]
 

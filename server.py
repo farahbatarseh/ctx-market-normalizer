@@ -18,6 +18,8 @@ from app.services.market_data import (
     fetch_price,
 )
 from app.services.registry import (
+    OPTIONAL_EXCHANGES,
+    RECOMMENDED_LIVE_EXCHANGES,
     SERVICE_NAME,
     SERVICE_VERSION,
     SUPPORTED_EXCHANGES,
@@ -39,6 +41,7 @@ async def health_check(request: Request) -> JSONResponse:
             "status": "ok",
             "version": SERVICE_VERSION,
             "tools": SUPPORTED_TOOLS,
+            "recommended_exchanges": RECOMMENDED_LIVE_EXCHANGES,
         }
     )
 
@@ -73,6 +76,8 @@ def get_supported_exchanges() -> SupportedExchangesResponse:
     return SupportedExchangesResponse(
         service=SERVICE_NAME,
         exchanges=SUPPORTED_EXCHANGES,
+        recommended_exchanges=RECOMMENDED_LIVE_EXCHANGES,
+        optional_exchanges=OPTIONAL_EXCHANGES,
         market_types=SUPPORTED_MARKET_TYPES,
         tools=SUPPORTED_TOOLS,
     )
@@ -168,7 +173,7 @@ def get_funding_rates(
 def get_multi_exchange_prices(
     symbol: str,
     market_type: str = "spot",
-    exchanges: str = "all",
+    exchanges: str = "recommended",
 ) -> MultiExchangePricesResponse:
     """Get normalized prices for one symbol across multiple exchanges at once."""
     return fetch_multi_exchange_prices(

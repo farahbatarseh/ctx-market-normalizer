@@ -20,6 +20,13 @@ Supported exchanges in the current version:
 - OKX
 - Bybit
 
+Recommended hosted demo exchanges:
+
+- Kraken
+- Coinbase
+- OKX
+
+Note: some exchanges may block specific cloud regions, so the hosted public demo defaults to the recommended set above.
 Supported market types:
 
 - `spot`
@@ -38,11 +45,13 @@ Multi-exchange integration is annoying and fragile because exchanges differ in:
 
 This server gives one normalized interface on top of those differences.
 
-## Local development
 
-Create and activate a virtual environment, then install requirements:
+### Multi-exchange prices
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+- symbol: `BTC/USDT`
+- market_type: `spot`
+- exchanges: `recommended`
+
+Or explicitly:
+
+- exchanges: `kraken,coinbase,okx`

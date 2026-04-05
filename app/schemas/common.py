@@ -13,6 +13,12 @@ class HealthResponse(BaseModel):
 
 class SupportedExchangesResponse(BaseModel):
     service: str = Field(description="Internal service name.")
-    exchanges: list[str] = Field(description="Normalized exchange identifiers.")
+    exchanges: list[str] = Field(description="All normalized exchange identifiers supported by code.")
+    recommended_exchanges: list[str] = Field(
+        description="Recommended exchange set for the hosted public deployment."
+    )
+    optional_exchanges: list[str] = Field(
+        description="Supported exchanges that may be region-restricted in some cloud environments."
+    )
     market_types: list[str] = Field(description="Supported market categories.")
     tools: list[str] = Field(description="Currently planned and exposed tool names.")
